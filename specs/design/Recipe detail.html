@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#004260",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-surface": "#1b1b1d",
+                        "on-secondary-fixed-variant": "#6a3b0e",
+                        "on-surface-variant": "#564334",
+                        "outline": "#8a7362",
+                        "inverse-on-surface": "#f3f0f2",
+                        "primary-fixed": "#ffdcc4",
+                        "primary-container": "#ff8a00",
+                        "surface-bright": "#fcf8fb",
+                        "surface-container-highest": "#e4e2e4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#001e2e",
+                        "secondary-fixed-dim": "#feb781",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#ffb77f",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#eae7ea",
+                        "secondary-fixed": "#ffdcc4",
+                        "on-background": "#1b1b1d",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#feb781",
+                        "secondary": "#875224",
+                        "surface": "#fcf8fb",
+                        "on-secondary-container": "#794619",
+                        "tertiary-fixed-dim": "#88ceff",
+                        "inverse-surface": "#303032",
+                        "on-primary-fixed": "#2f1500",
+                        "surface-dim": "#dcd9dc",
+                        "surface-tint": "#914c00",
+                        "surface-container": "#f0edef",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-fixed-variant": "#6f3900",
+                        "tertiary-fixed": "#c8e6ff",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "surface-container-low": "#f6f3f5",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#00b3fc",
+                        "on-error": "#ffffff",
+                        "background": "#fcf8fb",
+                        "primary": "#914c00",
+                        "outline-variant": "#ddc1ae",
+                        "tertiary": "#006590",
+                        "primary-fixed-dim": "#ffb77f",
+                        "on-primary-container": "#613100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.25rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .spring-easing {
+            transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- Top Navigation Bar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] h-16 flex justify-between items-center px-6">
+        <div class="flex items-center gap-4">
+            <button class="active:scale-95 transition-transform duration-300 spring-easing text-orange-600">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </button>
+            <span class="font-headline font-bold tracking-tight text-xl text-orange-600">Recipe Hub</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button
+                class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-orange-50/50 text-stone-500 transition-colors">
+                <span class="material-symbols-outlined" data-icon="share">share</span>
+            </button>
+            <button
+                class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-orange-50/50 text-stone-500 transition-colors">
+                <span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+            </button>
+        </div>
+    </header>
+    <main class="pb-32">
+        <!-- Hero Section -->
+        <div class="relative w-full h-[486px] overflow-hidden">
+            <img alt="Tuscan Salmon" class="w-full h-full object-cover"
+                data-alt="Gourmet creamy Tuscan salmon with sun-dried tomatoes and spinach in a white ceramic dish, warm natural sunlight, professional food photography"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHI8KBhtNlwJ3n4Ku_CQbX3YvpUl6yaRwJO4N2e-eZM7lhISpgVE9oPiVKqVw2N9MfMnoEOt58_tsoZwcfKdo3p3aRnjW8pV7rqfUeAqheCiYUKXAbW2gQVPQ2d0JPXsXcl7aVc1nXC58GI1pXcurrJpyzTsCimxpOcetoiyVXXGrMtlPXXA4_UAfEtN0CiMK4PXCkdl1VOGQELv4-oFnLT9RImAq9yMkLUP2KhIP5TbouuaO5tqfgJP5krjKZi73_Y34XOUA_1A" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full p-8 text-white">
+                <div class="flex gap-2 mb-3">
+                    <span
+                        class="px-3 py-1 bg-orange-600 text-white text-[10px] font-bold tracking-widest uppercase rounded-full">Mediterranean</span>
+                    <span
+                        class="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold tracking-widest uppercase rounded-full">Easy</span>
+                </div>
+                <h1 class="font-headline font-extrabold text-4xl leading-tight mb-2 tracking-tight">Creamy Tuscan Butter
+                    Salmon</h1>
+                <div class="flex items-center gap-4 opacity-90 text-sm">
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm"
+                            style="font-variation-settings: 'FILL' 1;">schedule</span>
+                        <span>25 mins</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm"
+                            style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                        <span>420 kcal</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm"
+                            style="font-variation-settings: 'FILL' 1;">group</span>
+                        <span>2 Servings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Content Canvas -->
+        <div class="px-6 -mt-6 relative z-10">
+            <!-- Summary Stats Card -->
+            <div
+                class="bg-white/70 backdrop-blur-xl rounded-2xl p-6 shadow-[0_8px_40px_rgba(0,0,0,0.05)] mb-8 flex justify-around">
+                <div class="text-center">
+                    <p class="text-stone-400 text-[10px] uppercase font-bold tracking-widest mb-1">Prep</p>
+                    <p class="text-on-surface font-headline font-bold">10 min</p>
+                </div>
+                <div class="w-px bg-stone-100"></div>
+                <div class="text-center">
+                    <p class="text-stone-400 text-[10px] uppercase font-bold tracking-widest mb-1">Cook</p>
+                    <p class="text-on-surface font-headline font-bold">15 min</p>
+                </div>
+                <div class="w-px bg-stone-100"></div>
+                <div class="text-center">
+                    <p class="text-stone-400 text-[10px] uppercase font-bold tracking-widest mb-1">Difficulty</p>
+                    <p class="text-on-surface font-headline font-bold">Medium</p>
+                </div>
+            </div>
+            <!-- Ingredients -->
+            <section class="mb-12">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-headline font-bold text-2xl text-orange-600">Ingredients</h2>
+                    <span class="text-stone-400 text-sm font-medium">8 items</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between bg-surface-container-low p-4 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-white shadow-sm flex items-center justify-center">
+                                <span class="material-symbols-outlined text-orange-400"
+                                    data-icon="set_meal">set_meal</span>
+                            </div>
+                            <span class="font-semibold text-on-surface">Fresh Salmon Fillets</span>
+                        </div>
+                        <span class="text-stone-500 font-medium">2 pcs</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-surface-container-low p-4 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-white shadow-sm flex items-center justify-center">
+                                <span class="material-symbols-outlined text-orange-400"
+                                    data-icon="opacity">opacity</span>
+                            </div>
+                            <span class="font-semibold text-on-surface">Heavy Cream</span>
+                        </div>
+                        <span class="text-stone-500 font-medium">1 cup</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-surface-container-low p-4 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-white shadow-sm flex items-center justify-center">
+                                <span class="material-symbols-outlined text-orange-400" data-icon="eco">eco</span>
+                            </div>
+                            <span class="font-semibold text-on-surface">Baby Spinach</span>
+                        </div>
+                        <span class="text-stone-500 font-medium">2 cups</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-surface-container-low p-4 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-white shadow-sm flex items-center justify-center">
+                                <span class="material-symbols-outlined text-orange-400"
+                                    data-icon="restaurant">restaurant</span>
+                            </div>
+                            <span class="font-semibold text-on-surface">Sun-dried Tomatoes</span>
+                        </div>
+                        <span class="text-stone-500 font-medium">1/2 cup</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Instructions -->
+            <section>
+                <h2 class="font-headline font-bold text-2xl text-orange-600 mb-6">Instructions</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">
+                            1</div>
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-on-surface">Sear the Salmon</h3>
+                            <p class="text-stone-500 text-sm leading-relaxed">Season salmon with salt and pepper. Heat
+                                oil in a large skillet over medium-high heat. Pan-fry salmon for 5 minutes each side
+                                until browned.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">
+                            2</div>
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-on-surface">Prepare the Sauce</h3>
+                            <p class="text-stone-500 text-sm leading-relaxed">Melt butter in the remaining juices. Sauté
+                                garlic until fragrant. Add sun-dried tomatoes and spinach. Stir until spinach wilts.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">
+                            3</div>
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-on-surface">Cream and Simmer</h3>
+                            <p class="text-stone-500 text-sm leading-relaxed">Reduce heat to low, add heavy cream and
+                                parmesan cheese. Simmer for a minute until the sauce thickens slightly. Return salmon to
+                                the pan.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Sticky Bottom CTA -->
+    <div class="fixed bottom-0 left-0 w-full p-6 bg-gradient-to-t from-white via-white/95 to-transparent">
+        <button
+            class="w-full h-16 bg-gradient-to-tr from-orange-500 to-orange-700 text-white rounded-2xl shadow-xl shadow-orange-500/20 font-headline font-bold text-lg flex items-center justify-center gap-3 active:scale-[0.98] transition-transform duration-200">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cooking</span>
+            Save to Kitchen
+        </button>
+    </div>
+</body>
+
+</html>

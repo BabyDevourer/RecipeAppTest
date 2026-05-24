@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "XcodeBuildMCP": {
+      "command": "/usr/local/bin/npx",
+      "args": ["-y", "xcodebuildmcp@latest", "mcp"],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    },
+    "swift-mcp": {
+      "command": "/usr/local/bin/npx",
+      "args": ["-y", "swift-mcp"],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    },
+    "swift-patterns": {
+      "command": "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.agents/mcp_servers/node_modules/.bin/swift-patterns-mcp",
+      "args": [],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "LOG_LEVEL": "silent"
+      }
+    },
+    "xcode-native": {
+      "command": "/usr/local/bin/npx",
+      "args": ["-y", "xcodebuildmcp@latest", "mcp"],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    },
+    "apple-docs": {
+      "command": "/usr/local/bin/npx",
+      "args": ["-y", "@kimsungwhee/apple-docs-mcp"],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      },
+      "disabledTools": ["list_wwdc_years", "find_related_wwdc_videos"],
+      "disabled": true
+    },
+    "context7": {
+      "command": "/usr/local/bin/npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      },
+      "disabled": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "mcp_servers",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@kimsungwhee/apple-docs-mcp": "^1.0.26",
+    "@memvid/sdk-darwin-arm64": "^2.0.159",
+    "@upstash/context7-mcp": "^2.1.7",
+    "swift-patterns-mcp": "^1.0.22",
+    "xcode-mcp-bridge": "^1.0.6",
+    "xcodebuildmcp": "^2.3.2"
+  }
+}

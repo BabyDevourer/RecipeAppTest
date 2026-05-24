@@ -1,0 +1,1264 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.xctest/Contents/MacOS/RecipeHubPackageTests",
+      "packagePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1",
+      "productName" : "RecipeHubPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.RecipeHub-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/sources",
+      "importPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/App/RecipeHubApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Cuisine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Ingredient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Recipe.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/RecipeCategory.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/SearchModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Resources/SampleData.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/RecipeSources.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchCoordinator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchLogger.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchNormalizer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchPlanner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchRanker.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/APIKeys.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/PersistenceService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Theme/DesignSystem.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/FavoritesManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/RecipeManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/AddRecipeView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeHeroCard.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeOfTheDayView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/CookingModeView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/DiscoverView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/FilterSheetView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MainTabView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MyKitchenView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/RecipeDetailView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "RecipeHub",
+      "moduleOutputPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules/RecipeHub.swiftmodule",
+      "objects" : [
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHubApp.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Cuisine.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Ingredient.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Recipe.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeCategory.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchModels.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SampleData.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeSources.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchCoordinator.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchLogger.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchNormalizer.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchPlanner.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchRanker.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/APIKeys.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/PersistenceService.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DesignSystem.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FavoritesManager.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeManager.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/AddRecipeView.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHeroCard.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeOfTheDayView.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/CookingModeView.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DiscoverView.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FilterSheetView.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MainTabView.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MyKitchenView.swift.o",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeDetailView.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx10.13",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j11",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "RecipeHub_main",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "project_test_1"
+      ],
+      "outputFileMapPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHubApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Cuisine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Ingredient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Recipe.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeCategory.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SampleData.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeSources.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchCoordinator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchLogger.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchNormalizer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchPlanner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchRanker.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/APIKeys.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/PersistenceService.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DesignSystem.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FavoritesManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/AddRecipeView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHeroCard.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeOfTheDayView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/CookingModeView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DiscoverView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FilterSheetView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MainTabView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MyKitchenView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeDetailView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules/RecipeHub.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/App/RecipeHubApp.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Cuisine.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Ingredient.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Recipe.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/RecipeCategory.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/SearchModels.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Resources/SampleData.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/RecipeSources.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchCoordinator.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchLogger.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchNormalizer.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchPlanner.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchRanker.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/APIKeys.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/PersistenceService.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Theme/DesignSystem.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/FavoritesManager.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/RecipeManager.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/AddRecipeView.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeHeroCard.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeOfTheDayView.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/CookingModeView.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/DiscoverView.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/FilterSheetView.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MainTabView.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MyKitchenView.swift",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/RecipeDetailView.swift"
+      ],
+      "tempsPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RecipeHubPackageTests-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/sources",
+      "importPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules/RecipeHubTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RecipeHubPackageTests",
+      "moduleOutputPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules/RecipeHubPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx10.13",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j11",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/include/RecipeHubPackageTests-Swift.h",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "project_test_1"
+      ],
+      "outputFileMapPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules/RecipeHubPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RecipeHubTests-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/sources",
+      "importPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/Tests/RecipeHubTests/SearchEngineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RecipeHubTests",
+      "moduleOutputPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules/RecipeHubTests.swiftmodule",
+      "objects" : [
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/SearchEngineTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j11",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "project_test_1"
+      ],
+      "outputFileMapPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/SearchEngineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules/RecipeHubTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/Tests/RecipeHubTests/SearchEngineTests.swift"
+      ],
+      "tempsPath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "RecipeHub" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RecipeHub",
+      "-package-name",
+      "project_test_1",
+      "-c",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/App/RecipeHubApp.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Cuisine.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Ingredient.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Recipe.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/RecipeCategory.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/SearchModels.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Resources/SampleData.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/RecipeSources.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchCoordinator.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchLogger.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchNormalizer.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchPlanner.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchRanker.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/APIKeys.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/PersistenceService.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Theme/DesignSystem.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/FavoritesManager.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/RecipeManager.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/AddRecipeView.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeHeroCard.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeOfTheDayView.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/CookingModeView.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/DiscoverView.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/FilterSheetView.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MainTabView.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MyKitchenView.swift",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/RecipeDetailView.swift",
+      "-I",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx10.13",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j11",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "RecipeHub_main",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "project_test_1",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RecipeHubPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RecipeHubPackageTests",
+      "-package-name",
+      "project_test_1",
+      "-c",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx10.13",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j11",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/include/RecipeHubPackageTests-Swift.h",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "project_test_1",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RecipeHubTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RecipeHubTests",
+      "-package-name",
+      "project_test_1",
+      "-c",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/Tests/RecipeHubTests/SearchEngineTests.swift",
+      "-I",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j11",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "project_test_1",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "RecipeHub" : [
+
+    ],
+    "RecipeHubPackageTests" : [
+      "RecipeHubTests",
+      "RecipeHub"
+    ],
+    "RecipeHubTests" : [
+      "RecipeHub"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub-entitlement.plist"
+    },
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/App/RecipeHubApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Cuisine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Ingredient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/Recipe.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/RecipeCategory.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Models/SearchModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Resources/SampleData.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/RecipeSources.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchCoordinator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchLogger.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchNormalizer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchPlanner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Search/SearchRanker.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/APIKeys.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Services/PersistenceService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Theme/DesignSystem.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/FavoritesManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/ViewModels/RecipeManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/AddRecipeView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeHeroCard.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/Components/RecipeOfTheDayView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/CookingModeView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/DiscoverView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/FilterSheetView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MainTabView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/MyKitchenView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/RecipeHub/Views/RecipeDetailView.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/sources"
+    },
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/APIKeys.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/AddRecipeView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/CookingModeView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Cuisine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DesignSystem.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DiscoverView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FavoritesManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FilterSheetView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Ingredient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MainTabView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MyKitchenView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/PersistenceService.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Recipe.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeCategory.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeDetailView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHeroCard.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHubApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeOfTheDayView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeSources.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SampleData.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchCoordinator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchLogger.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchNormalizer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchPlanner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchRanker.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.product/Objects.LinkFileList"
+    },
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/sources"
+    },
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/APIKeys.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/AddRecipeView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/CookingModeView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Cuisine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DesignSystem.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/DiscoverView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FavoritesManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/FilterSheetView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Ingredient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MainTabView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/MyKitchenView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/PersistenceService.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/Recipe.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeCategory.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeDetailView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHeroCard.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeHubApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeOfTheDayView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/RecipeSources.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SampleData.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchCoordinator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchLogger.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchNormalizer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchPlanner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHub.build/SearchRanker.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/SearchEngineTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/Tests/RecipeHubTests/SearchEngineTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/RecipeHubTests.build/sources"
+    },
+    "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/tonyphan/Desktop/coding stuff/antigravity/project test 1/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

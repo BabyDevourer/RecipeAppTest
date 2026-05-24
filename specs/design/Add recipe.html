@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Add Recipe - Recipe Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#004260",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-surface": "#1b1b1d",
+                        "on-secondary-fixed-variant": "#6a3b0e",
+                        "on-surface-variant": "#564334",
+                        "outline": "#8a7362",
+                        "inverse-on-surface": "#f3f0f2",
+                        "primary-fixed": "#ffdcc4",
+                        "primary-container": "#ff8a00",
+                        "surface-bright": "#fcf8fb",
+                        "surface-container-highest": "#e4e2e4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#001e2e",
+                        "secondary-fixed-dim": "#feb781",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#ffb77f",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#eae7ea",
+                        "secondary-fixed": "#ffdcc4",
+                        "on-background": "#1b1b1d",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#feb781",
+                        "secondary": "#875224",
+                        "surface": "#fcf8fb",
+                        "on-secondary-container": "#794619",
+                        "tertiary-fixed-dim": "#88ceff",
+                        "inverse-surface": "#303032",
+                        "on-primary-fixed": "#2f1500",
+                        "surface-dim": "#dcd9dc",
+                        "surface-tint": "#914c00",
+                        "surface-container": "#f0edef",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-fixed-variant": "#6f3900",
+                        "tertiary-fixed": "#c8e6ff",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "surface-container-low": "#f6f3f5",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#00b3fc",
+                        "on-error": "#ffffff",
+                        "background": "#fcf8fb",
+                        "primary": "#914c00",
+                        "outline-variant": "#ddc1ae",
+                        "tertiary": "#006590",
+                        "primary-fixed-dim": "#ffb77f",
+                        "on-primary-container": "#613100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .spring-easing {
+            transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-sheet-shadow {
+            box-shadow: 0 -20px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-stone-100 font-body text-on-surface antialiased overflow-hidden">
+    <!-- Mock Background Content (Simulating a blurred background for the modal sheet) -->
+    <div class="fixed inset-0 z-0 flex flex-col p-6 space-y-6 blur-sm brightness-75 pointer-events-none">
+        <div class="h-48 bg-surface-container-lowest rounded-xl shadow-sm"></div>
+        <div class="h-48 bg-surface-container-lowest rounded-xl shadow-sm"></div>
+        <div class="h-48 bg-surface-container-lowest rounded-xl shadow-sm"></div>
+    </div>
+    <!-- Modal Backdrop -->
+    <div class="fixed inset-0 z-10 bg-black/40 backdrop-blur-sm"></div>
+    <!-- Modal Sheet Wrapper -->
+    <div class="fixed inset-x-0 bottom-0 z-50 flex items-end justify-center">
+        <!-- Main Sheet Content -->
+        <div
+            class="w-full max-w-2xl bg-surface rounded-t-[2.5rem] modal-sheet-shadow overflow-hidden flex flex-col max-h-[839px]">
+            <!-- Drag Handle & Header Cluster -->
+            <div class="flex flex-col items-center pt-3 pb-2">
+                <div class="w-12 h-1.5 bg-surface-container-highest rounded-full mb-4"></div>
+                <!-- Shared Component: TopAppBar Integration -->
+                <header class="flex justify-between items-center px-6 h-16 w-full bg-white/70 backdrop-blur-xl">
+                    <button
+                        class="text-stone-500 hover:bg-orange-50/50 p-2 rounded-full transition-colors active:scale-95 duration-300">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    <h1 class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-xl text-on-surface">New Recipe
+                    </h1>
+                    <button
+                        class="bg-gradient-to-tr from-orange-500 to-orange-700 text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg shadow-orange-500/20 active:scale-95 transition-all duration-300">
+                        Save
+                    </button>
+                </header>
+            </div>
+            <!-- Scrollable Content Area -->
+            <div class="flex-1 overflow-y-auto px-6 pb-20 pt-2 space-y-8">
+                <!-- Hero Image Dropzone / Visual Cue -->
+                <div
+                    class="relative w-full h-44 bg-surface-container-low rounded-xl overflow-hidden group cursor-pointer border-2 border-dashed border-outline-variant/30 flex flex-col items-center justify-center space-y-2">
+                    <img class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-20 transition-opacity"
+                        data-alt="top view of raw fresh ingredients like flour, eggs, and olive oil on a clean white kitchen counter marble"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuARGbXqXMONnYlUZoUqPyUn7mdOokq7ycbO105tUa0uD1dP21om87LDoqg2CGNZnxiIwT2_07zNzT7lrh0XdOxgGaiKLqglbpermCdFqajobQzevFpOKIKp1PwKZ7_3HpgriD4TFut077euky39c5SrzzDF76sl_5SjrT-KsclfQz870LT3MbEDStkVx2D1fvgGYJxb26eqbGUVFixcYQSEv10yrUDIbvkprKhBnSt1ymvYnKkJqrPNI_9WHj_EdYEQOqi_CznQjw" />
+                    <span class="material-symbols-outlined text-4xl text-outline-variant">add_a_photo</span>
+                    <span class="font-label text-sm font-semibold text-stone-500">Add Cover Photo</span>
+                </div>
+                <!-- Input Sections -->
+                <div class="space-y-6">
+                    <!-- Recipe Title -->
+                    <div class="space-y-2">
+                        <label
+                            class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant px-1">Recipe
+                            Title</label>
+                        <input
+                            class="w-full bg-surface-container-high border-none rounded-lg p-4 focus:ring-2 focus:ring-primary-container focus:bg-surface-container-highest transition-all placeholder:text-stone-400 font-headline font-semibold text-lg text-on-surface"
+                            placeholder="What are we cooking?" type="text" />
+                    </div>
+                    <!-- Layout Grid for Metadata -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Category Picker -->
+                        <div class="space-y-2">
+                            <label
+                                class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant px-1 text-center sm:text-left">Category</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full appearance-none bg-surface-container-high border-none rounded-lg p-4 pr-10 focus:ring-2 focus:ring-primary-container focus:bg-surface-container-highest transition-all font-body font-medium text-on-surface">
+                                    <option>Breakfast</option>
+                                    <option>Lunch</option>
+                                    <option>Dinner</option>
+                                    <option>Dessert</option>
+                                    <option>Snacks</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                            </div>
+                        </div>
+                        <!-- Date Picker -->
+                        <div class="space-y-2">
+                            <label
+                                class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant px-1">Date
+                                Created</label>
+                            <div class="relative">
+                                <input
+                                    class="w-full bg-surface-container-high border-none rounded-lg p-4 focus:ring-2 focus:ring-primary-container focus:bg-surface-container-highest transition-all font-body font-medium text-on-surface"
+                                    type="date" value="2023-10-27" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Instructions / Large Text Field -->
+                    <div class="space-y-2">
+                        <label
+                            class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant px-1">Instructions</label>
+                        <div
+                            class="relative bg-surface-container-high rounded-lg p-4 focus-within:ring-2 focus-within:ring-primary-container focus-within:bg-surface-container-highest transition-all">
+                            <textarea
+                                class="w-full bg-transparent border-none p-0 focus:ring-0 placeholder:text-stone-400 font-body leading-relaxed text-on-surface"
+                                placeholder="List the steps to culinary perfection..." rows="6"></textarea>
+                            <!-- Formatting Tools Floating Bar -->
+                            <div class="flex items-center space-x-2 mt-4 pt-4 border-t border-outline-variant/10">
+                                <button
+                                    class="p-2 text-on-surface-variant hover:bg-surface-container-highest rounded transition-colors">
+                                    <span class="material-symbols-outlined text-xl">format_list_numbered</span>
+                                </button>
+                                <button
+                                    class="p-2 text-on-surface-variant hover:bg-surface-container-highest rounded transition-colors">
+                                    <span class="material-symbols-outlined text-xl">format_list_bulleted</span>
+                                </button>
+                                <button
+                                    class="p-2 text-on-surface-variant hover:bg-surface-container-highest rounded transition-colors">
+                                    <span class="material-symbols-outlined text-xl">format_bold</span>
+                                </button>
+                                <div class="flex-1"></div>
+                                <button
+                                    class="p-2 text-primary hover:bg-primary-container/10 rounded transition-colors">
+                                    <span class="material-symbols-outlined text-xl">schedule</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Ingredients Bento-lite Section -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center px-1">
+                            <label
+                                class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">Ingredients</label>
+                            <button
+                                class="text-xs font-bold text-primary flex items-center gap-1 active:scale-95 transition-transform">
+                                <span class="material-symbols-outlined text-sm">add_circle</span> Add
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 gap-2">
+                            <div
+                                class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg border border-transparent hover:border-outline-variant/20 transition-all">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-700">
+                                    <span class="material-symbols-outlined text-lg"
+                                        style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                                </div>
+                                <input class="flex-1 bg-transparent border-none p-0 focus:ring-0 text-sm font-medium"
+                                    placeholder="Ingredient name..." type="text" />
+                                <input
+                                    class="w-16 bg-white/50 border-none rounded px-2 py-1 text-xs text-center focus:ring-1 focus:ring-primary-container"
+                                    placeholder="Qty" type="text" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer Visual Decoration -->
+                <div class="pt-8 flex justify-center">
+                    <p
+                        class="text-stone-400 text-[10px] font-bold uppercase tracking-widest opacity-50 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                        Curated in Your Kitchen
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Shared Component: BottomNavBar suppressed as requested for task-focused sub-pages -->
+</body>
+
+</html>
