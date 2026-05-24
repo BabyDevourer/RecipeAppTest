@@ -14,6 +14,7 @@ struct RecipeHeroCard: View {
                     case .success(let image):
                         image.resizable()
                             .aspectRatio(contentMode: .fill)
+                            .frame(height: 220)
                             .clipped()
                     case .failure:
                         Rectangle().fill(Theme.muted)
@@ -22,8 +23,11 @@ struct RecipeHeroCard: View {
                         Theme.muted
                     }
                 }
+                .frame(height: 220)
+                .clipped()
             } else {
                 Theme.muted
+                    .frame(height: 220)
                     .overlay(Image(systemName: "fork.knife").foregroundColor(.secondary))
             }
             
@@ -33,6 +37,7 @@ struct RecipeHeroCard: View {
                 startPoint: .center,
                 endPoint: .bottom
             )
+            .frame(height: 220)
             
             // Top-left source badge
             VStack(alignment: .leading) {

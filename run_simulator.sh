@@ -11,6 +11,10 @@ echo "📦 Bundling into RecipeHub.app..."
 cp build/DerivedData/Build/Products/Debug-iphonesimulator/RecipeHub RecipeHub.app/RecipeHub
 
 echo "🔏 Code signing RecipeHub.app..."
+# Strip all extended attributes (such as Finder info or quarantine tags)
+xattr -cr RecipeHub.app
+# Remove any temporary hidden files
+find RecipeHub.app -name ".DS_Store" -depth -exec rm {} \; || true
 codesign --force --sign - --timestamp=none RecipeHub.app
 
 echo "📱 Booting simulator..."

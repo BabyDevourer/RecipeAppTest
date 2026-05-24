@@ -359,7 +359,10 @@ struct SimilarRecipeCard: View {
                         case .empty:
                             Rectangle().fill(Theme.muted).overlay(ProgressView())
                         case .success(let image):
-                            image.resizable().aspectRatio(contentMode: .fill)
+                            image.resizable()
+                                .aspectRatio(contentMode: .fill)
+                                .frame(width: 160, height: 120)
+                                .clipped()
                         case .failure:
                             Rectangle().fill(Theme.muted)
                                 .overlay(Image(systemName: "photo").foregroundColor(.secondary))
@@ -367,11 +370,15 @@ struct SimilarRecipeCard: View {
                             Theme.muted
                         }
                     }
+                    .frame(width: 160, height: 120)
+                    .clipped()
                 } else {
                     Theme.muted
+                        .frame(width: 160, height: 120)
                 }
                 
                 LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .center, endPoint: .bottom)
+                    .frame(width: 160, height: 120)
                 
                 Label("\(recipe.totalTime)m", systemImage: "clock")
                     .font(.karla(size: 11, weight: .medium))

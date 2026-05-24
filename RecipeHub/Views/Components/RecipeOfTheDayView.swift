@@ -16,6 +16,8 @@ struct RecipeOfTheDayView: View {
                         image
                             .resizable()
                             .aspectRatio(contentMode: .fill)
+                            .frame(height: 280)
+                            .clipped()
                     case .failure:
                         Rectangle().fill(Theme.muted)
                             .overlay(Image(systemName: "photo").foregroundColor(.secondary))
@@ -23,8 +25,11 @@ struct RecipeOfTheDayView: View {
                         Theme.muted
                     }
                 }
+                .frame(height: 280)
+                .clipped()
             } else {
                 Theme.muted
+                    .frame(height: 280)
             }
             
             // Gradient overlay
@@ -33,6 +38,7 @@ struct RecipeOfTheDayView: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
+            .frame(height: 280)
             
             // Content
             VStack(alignment: .leading, spacing: 10) {

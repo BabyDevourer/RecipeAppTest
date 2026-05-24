@@ -19,7 +19,10 @@ struct RecipeDetailView: View {
                                 Color(UIColor.secondarySystemGroupedBackground)
                                     .overlay(ProgressView())
                             case .success(let image):
-                                image.resizable().aspectRatio(contentMode: .fill)
+                                image.resizable()
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(height: 350)
+                                    .clipped()
                             case .failure:
                                 Color(UIColor.secondarySystemGroupedBackground)
                                     .overlay(Image(systemName: "photo").foregroundColor(.secondary))
@@ -27,8 +30,11 @@ struct RecipeDetailView: View {
                                 Color(UIColor.secondarySystemGroupedBackground)
                             }
                         }
+                        .frame(height: 350)
+                        .clipped()
                     } else {
                         Color(UIColor.secondarySystemGroupedBackground)
+                            .frame(height: 350)
                     }
                     
                     LinearGradient(
@@ -36,6 +42,7 @@ struct RecipeDetailView: View {
                         startPoint: .center,
                         endPoint: .bottom
                     )
+                    .frame(height: 350)
                     
                     // Category + Difficulty badges
                     HStack(spacing: 8) {

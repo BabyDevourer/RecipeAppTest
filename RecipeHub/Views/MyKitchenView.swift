@@ -175,7 +175,9 @@ struct KitchenCard: View {
                         case .empty:
                             Rectangle().fill(Theme.muted).overlay(ProgressView())
                         case .success(let image):
-                            image.resizable().aspectRatio(contentMode: .fill)
+                            image.resizable()
+                                .aspectRatio(contentMode: .fill)
+                                .clipped()
                         case .failure:
                             Rectangle().fill(Theme.muted)
                                 .overlay(Image(systemName: "photo").foregroundColor(.secondary))
@@ -183,6 +185,7 @@ struct KitchenCard: View {
                             Theme.muted
                         }
                     }
+                    .clipped()
                 } else {
                     Theme.muted
                         .overlay(
