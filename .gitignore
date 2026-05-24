@@ -1,0 +1,16 @@
+# OS-specific files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode / Swift Package Manager build artifacts
+build/
+.build/
+DerivedData/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Compiled apps/products
+*.app
+RecipeHub.app/
