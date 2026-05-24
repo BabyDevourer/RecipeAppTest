@@ -14,6 +14,7 @@ struct RecipeHeroCard: View {
                     case .success(let image):
                         image.resizable()
                             .aspectRatio(contentMode: .fill)
+                            .frame(minWidth: 0, maxWidth: .infinity)
                             .frame(height: 220)
                             .clipped()
                     case .failure:
@@ -23,10 +24,12 @@ struct RecipeHeroCard: View {
                         Theme.muted
                     }
                 }
+                .frame(minWidth: 0, maxWidth: .infinity)
                 .frame(height: 220)
                 .clipped()
             } else {
                 Theme.muted
+                    .frame(minWidth: 0, maxWidth: .infinity)
                     .frame(height: 220)
                     .overlay(Image(systemName: "fork.knife").foregroundColor(.secondary))
             }
@@ -37,6 +40,7 @@ struct RecipeHeroCard: View {
                 startPoint: .center,
                 endPoint: .bottom
             )
+            .frame(minWidth: 0, maxWidth: .infinity)
             .frame(height: 220)
             
             // Top-left source badge
@@ -53,7 +57,7 @@ struct RecipeHeroCard: View {
                 Spacer()
             }
             .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             
             // Top-right badges
             VStack(alignment: .trailing, spacing: 6) {
@@ -97,7 +101,7 @@ struct RecipeHeroCard: View {
                 Spacer()
             }
             .padding(12)
-            .frame(maxWidth: .infinity, alignment: .trailing)
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .trailing)
             
             // Bottom content
             VStack(alignment: .leading, spacing: 6) {
@@ -146,8 +150,9 @@ struct RecipeHeroCard: View {
                 }
             }
             .padding(14)
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .bottomLeading)
         }
-        .frame(maxWidth: .infinity)
+        .frame(minWidth: 0, maxWidth: .infinity)
         .frame(height: 220)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 6)

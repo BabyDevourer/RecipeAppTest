@@ -4,6 +4,7 @@ struct MyKitchenView: View {
     @Environment(RecipeManager.self) private var recipeManager
     @Environment(FavoritesManager.self) private var favoritesManager
     @State private var showingAddRecipe = false
+    @State private var showingSettings = false
     @State private var selectedSegment = 0
     
     var body: some View {
@@ -40,17 +41,30 @@ struct MyKitchenView: View {
             .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        showingAddRecipe = true
-                    } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .foregroundColor(Theme.primary)
-                            .font(.title2)
+                    HStack(spacing: 16) {
+                        Button {
+                            showingSettings = true
+                        } label: {
+                            Image(systemName: "gearshape.fill")
+                                .foregroundColor(Theme.primary)
+                                .font(.title3)
+                        }
+                        
+                        Button {
+                            showingAddRecipe = true
+                        } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .foregroundColor(Theme.primary)
+                                .font(.title2)
+                        }
                     }
                 }
             }
             .sheet(isPresented: $showingAddRecipe) {
                 AddRecipeView()
+            }
+            .sheet(isPresented: $showingSettings) {
+                APIKeySettingsView()
             }
         }
     }

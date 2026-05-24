@@ -636,3 +636,666 @@ struct CuratedFallbackSource: RecipeSource {
         ]
     }
 }
+
+// MARK: - Spoonacular API Source
+
+struct SpoonacularResponse: Codable {
+    let results: [SpoonacularRecipe]
+    let totalResults: Int
+}
+
+struct SpoonacularRecipe: Codable {
+    let id: Int
+    let title: String
+    let image: String?
+    let servings: Int?
+    let readyInMinutes: Int?
+    let sourceUrl: String?
+    let sourceName: String?
+    let cuisines: [String]?
+    let dishTypes: [String]?
+    let diets: [String]?
+    let extendedIngredients: [SpoonacularIngredient]?
+    let analyzedInstructions: [SpoonacularInstruction]?
+    let nutrition: SpoonacularNutrition?
+}
+
+struct SpoonacularIngredient: Codable {
+    let id: Int?
+    let name: String
+    let amount: Double?
+    let unit: String?
+    let original: String?
+}
+
+struct SpoonacularInstruction: Codable {
+    let steps: [SpoonacularStep]
+}
+
+struct SpoonacularStep: Codable {
+    let number: Int
+    let step: String
+}
+
+struct SpoonacularNutrition: Codable {
+    let nutrients: [SpoonacularNutrient]?
+}
+
+struct SpoonacularNutrient: Codable {
+    let name: String
+    let amount: Double
+    let unit: String
+}
+
+struct SpoonacularSource: RecipeSource {
+    let metadata = RecipeSourceMetadata(
+        id: "spoonacular",
+        displayName: "Spoonacular",
+        trustTier: .canonical,
+        supportsTitleSearch: true,
+        supportsIngredientSearch: true,
+        supportsCuisineSearch: true,
+        supportsCategorySearch: true,
+        defaultEnabled: true,
+        timeoutNanoseconds: 4_000_000_000
+    )
+
+    func search(request: SourceSearchRequest) async throws -> [Recipe] {
+        guard APIKeys.isSpoonacularConfigured else { return [] }
+        
+        let apiKey = APIKeys.spoonacularKey
+        var urlString = "https://api.spoonacular.com/recipes/complexSearch?apiKey=\(apiKey)&addRecipeInformation=true&addRecipeNutrition=true&number=12"
+        
+        switch request.mode {
+        case .discover:
+            urlString += "&sort=popularity"
+        case .title(let title):
+            urlString += "&query=\(title)"
+        case .ingredient(let ingredient):
+            urlString += "&includeIngredients=\(ingredient)"
+        case .cuisine(let cuisine):
+            urlString += "&cuisine=\(cuisine)"
+        case .category(let category):
+            urlString += "&type=\(category)"
+        }
+        
+        guard let encoded = urlString.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: encoded) else {
+            return []
+        }
+        
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let response = try JSONDecoder().decode(SpoonacularResponse.self, from: data)
+        return response.results.compactMap(parseRecipe)
+    }
+
+    private func parseRecipe(_ item: SpoonacularRecipe) -> Recipe? {
+        let title = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty else { return nil }
+
+        // Ingredients
+        let ingredients: [Ingredient] = (item.extendedIngredients ?? []).map { ing in
+            let qty: String
+            if let amount = ing.amount {
+                if amount.truncatingRemainder(dividingBy: 1) == 0 {
+                    qty = String(format: "%.0f", amount)
+                } else {
+                    qty = String(format: "%.2f", amount)
+                }
+            } else {
+                qty = ""
+            }
+            return Ingredient(
+                name: ing.name.capitalized,
+                quantity: qty,
+                unit: ing.unit?.isEmpty == false ? ing.unit : nil
+            )
+        }
+
+        // Instructions
+        var instructionText = ""
+        if let instructions = item.analyzedInstructions, !instructions.isEmpty {
+            let steps = instructions.flatMap { $0.steps }
+            instructionText = steps.map { "\($0.number). \($0.step)" }.joined(separator: "\n")
+        }
+        if instructionText.isEmpty {
+            instructionText = "Please view the cooking steps on the original website."
+        }
+
+        // Times
+        let total = item.readyInMinutes ?? 30
+        let prep = total / 3
+        let cook = total - prep
+
+        // Nutrition
+        var calories: Int?
+        var protein: Int?
+        var fat: Int?
+        var carbs: Int?
+
+        if let nutrients = item.nutrition?.nutrients {
+            for n in nutrients {
+                switch n.name.lowercased() {
+                case "calories":
+                    calories = Int(n.amount)
+                case "protein":
+                    protein = Int(n.amount)
+                case "fat":
+                    fat = Int(n.amount)
+                case "carbohydrates":
+                    carbs = Int(n.amount)
+                default:
+                    break
+                }
+            }
+        }
+
+        // Category mapping
+        let category = mapCategory(dishTypes: item.dishTypes ?? [], diets: item.diets ?? [])
+
+        // Tags
+        var tags: [String] = ["spoonacular"]
+        if let cuisines = item.cuisines { tags.append(contentsOf: cuisines) }
+        if let diets = item.diets { tags.append(contentsOf: diets) }
+        if let dishTypes = item.dishTypes { tags.append(contentsOf: dishTypes) }
+
+        let difficulty: Difficulty
+        if ingredients.count <= 5 {
+            difficulty = .easy
+        } else if ingredients.count <= 10 {
+            difficulty = .medium
+        } else {
+            difficulty = .hard
+        }
+
+        return Recipe(
+            title: title,
+            author: item.sourceName ?? "Spoonacular",
+            category: category,
+            cuisine: item.cuisines?.first?.capitalized,
+            ingredients: ingredients,
+            instructions: instructionText,
+            prepTimeMinutes: prep,
+            cookTimeMinutes: cook,
+            calories: calories,
+            protein: protein,
+            fat: fat,
+            carbs: carbs,
+            servings: item.servings,
+            imageURL: item.image.flatMap(URL.init(string:)),
+            sourceURL: item.sourceUrl.flatMap(URL.init(string:)),
+            isLocal: false,
+            dateCreated: Date(),
+            sourceAPI: metadata.displayName,
+            sourceNames: [metadata.displayName],
+            confidence: 80,
+            sourceTrust: metadata.trustTier,
+            difficulty: difficulty,
+            tags: tags.map { $0.lowercased() }
+        )
+    }
+
+    private func mapCategory(dishTypes: [String], diets: [String]) -> RecipeCategory {
+        let allTypes = (dishTypes + diets).map { $0.lowercased() }
+        
+        if allTypes.contains("breakfast") || allTypes.contains("morning meal") { return .breakfast }
+        if allTypes.contains("dessert") || allTypes.contains("sweet") { return .dessert }
+        if allTypes.contains("vegan") || allTypes.contains("vegetarian") { return .vegan }
+        if allTypes.contains("soup") { return .soup }
+        if allTypes.contains("salad") { return .salad }
+        if allTypes.contains("pasta") { return .pasta }
+        if allTypes.contains("drink") || allTypes.contains("beverage") { return .drinks }
+        if allTypes.contains("snack") || allTypes.contains("appetizer") || allTypes.contains("fingerfood") { return .snacks }
+        if allTypes.contains("lunch") { return .lunch }
+        
+        return .dinner
+    }
+}
+
+// MARK: - Tavily Search API Source
+
+struct TavilyResponse: Codable {
+    let results: [TavilyResult]
+}
+
+struct TavilyResult: Codable {
+    let title: String
+    let url: String
+    let content: String
+    let score: Double
+}
+
+struct TavilySource: RecipeSource {
+    let metadata = RecipeSourceMetadata(
+        id: "tavily",
+        displayName: "Web Search",
+        trustTier: .community,
+        supportsTitleSearch: true,
+        supportsIngredientSearch: true,
+        supportsCuisineSearch: true,
+        supportsCategorySearch: true,
+        defaultEnabled: true,
+        timeoutNanoseconds: 5_000_000_000
+    )
+
+    func search(request: SourceSearchRequest) async throws -> [Recipe] {
+        guard APIKeys.isTavilyConfigured else { return [] }
+        
+        let apiKey = APIKeys.tavilyKey
+        
+        let queryTerm: String
+        switch request.mode {
+        case .discover:
+            queryTerm = "popular dinner recipes ingredients and instructions"
+        case .title(let title):
+            queryTerm = "\(title) recipe ingredients and instructions"
+        case .ingredient(let ingredient):
+            queryTerm = "recipes with \(ingredient) ingredients and instructions"
+        case .cuisine(let cuisine):
+            queryTerm = "\(cuisine) cuisine popular recipes ingredients and instructions"
+        case .category(let category):
+            queryTerm = "\(category) recipes ingredients and instructions"
+        }
+        
+        let url = URL(string: "https://api.tavily.com/search")!
+        var urlRequest = URLRequest(url: url)
+        urlRequest.httpMethod = "POST"
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        let body: [String: Any] = [
+            "api_key": apiKey,
+            "query": queryTerm,
+            "search_depth": "basic",
+            "max_results": 6
+        ]
+        urlRequest.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        
+        let (data, _) = try await URLSession.shared.data(for: urlRequest)
+        let response = try JSONDecoder().decode(TavilyResponse.self, from: data)
+        return response.results.compactMap(parseResult)
+    }
+
+    private func parseResult(_ result: TavilyResult) -> Recipe? {
+        let cleanTitle = cleanTitle(result.title)
+        guard !cleanTitle.isEmpty else { return nil }
+        
+        let host = URL(string: result.url)?.host ?? "Web Search"
+        let displaySource = host.replacingOccurrences(of: "www.", with: "")
+        
+        let parsed = parseContent(result.content)
+        let category = mapCategory(title: cleanTitle)
+        
+        return Recipe(
+            title: cleanTitle,
+            author: displaySource,
+            category: category,
+            cuisine: nil,
+            ingredients: parsed.ingredients,
+            instructions: parsed.instructions,
+            prepTimeMinutes: 15,
+            cookTimeMinutes: 25,
+            imageURL: nil,
+            sourceURL: URL(string: result.url),
+            isLocal: false,
+            dateCreated: Date(),
+            sourceAPI: metadata.displayName,
+            sourceNames: [metadata.displayName, displaySource],
+            confidence: 65,
+            sourceTrust: metadata.trustTier,
+            difficulty: .medium,
+            tags: ["web search", category.rawValue.lowercased()],
+            matchReasons: [.discover],
+            matchedTerms: []
+        )
+    }
+
+    private func cleanTitle(_ rawTitle: String) -> String {
+        var title = rawTitle
+        let suffixes = [" - Allrecipes", " | Food Network", " | Serious Eats", " Recipe", " Recipes", " - Food.com"]
+        for suffix in suffixes {
+            if let range = title.range(of: suffix, options: .caseInsensitive) {
+                title.removeSubrange(range)
+            }
+        }
+        return title.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func mapCategory(title: String) -> RecipeCategory {
+        let lower = title.lowercased()
+        if lower.contains("breakfast") || lower.contains("pancake") || lower.contains("waffle") || lower.contains("egg") { return .breakfast }
+        if lower.contains("dessert") || lower.contains("cake") || lower.contains("cookie") || lower.contains("pie") { return .dessert }
+        if lower.contains("soup") || lower.contains("stew") { return .soup }
+        if lower.contains("salad") { return .salad }
+        if lower.contains("pasta") || lower.contains("spaghetti") || lower.contains("lasagna") { return .pasta }
+        if lower.contains("drink") || lower.contains("cocktail") || lower.contains("juice") { return .drinks }
+        if lower.contains("snack") || lower.contains("appetizer") || lower.contains("dip") { return .snacks }
+        if lower.contains("lunch") { return .lunch }
+        return .dinner
+    }
+
+    private func parseContent(_ content: String) -> (ingredients: [Ingredient], instructions: String) {
+        let instructions = "\(content)\n\nTo view the step-by-step instructions and full ingredients list, please view the original recipe on the web."
+        let ingredients = [Ingredient(name: "Check the original website for details", quantity: "", unit: nil)]
+        
+        return (ingredients, instructions)
+    }
+}
+
+// MARK: - Serper Search API Source
+
+struct SerperResponse: Codable {
+    let organic: [SerperResult]
+}
+
+struct SerperResult: Codable {
+    let title: String
+    let link: String
+    let snippet: String
+}
+
+struct SerperSource: RecipeSource {
+    let metadata = RecipeSourceMetadata(
+        id: "serper",
+        displayName: "Google Search (Serper)",
+        trustTier: .community,
+        supportsTitleSearch: true,
+        supportsIngredientSearch: true,
+        supportsCuisineSearch: true,
+        supportsCategorySearch: true,
+        defaultEnabled: true,
+        timeoutNanoseconds: 5_000_000_000
+    )
+
+    func search(request: SourceSearchRequest) async throws -> [Recipe] {
+        guard APIKeys.isSerperConfigured else { return [] }
+        
+        let apiKey = APIKeys.serperKey
+        
+        let queryTerm: String
+        switch request.mode {
+        case .discover:
+            queryTerm = "popular cooking recipes ingredients and instructions"
+        case .title(let title):
+            queryTerm = "\(title) recipe ingredients and instructions"
+        case .ingredient(let ingredient):
+            queryTerm = "recipes with \(ingredient) ingredients and instructions"
+        case .cuisine(let cuisine):
+            queryTerm = "\(cuisine) cuisine popular recipes ingredients and instructions"
+        case .category(let category):
+            queryTerm = "\(category) recipes ingredients and instructions"
+        }
+        
+        let url = URL(string: "https://google.serper.dev/search")!
+        var urlRequest = URLRequest(url: url)
+        urlRequest.httpMethod = "POST"
+        urlRequest.setValue(apiKey, forHTTPHeaderField: "X-API-KEY")
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        let body: [String: Any] = [
+            "q": queryTerm,
+            "num": 6
+        ]
+        urlRequest.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        
+        let (data, _) = try await URLSession.shared.data(for: urlRequest)
+        let response = try JSONDecoder().decode(SerperResponse.self, from: data)
+        return response.organic.compactMap(parseResult)
+    }
+
+    private func parseResult(_ result: SerperResult) -> Recipe? {
+        let cleanTitle = cleanTitle(result.title)
+        guard !cleanTitle.isEmpty else { return nil }
+        
+        let host = URL(string: result.link)?.host ?? "Google Search"
+        let displaySource = host.replacingOccurrences(of: "www.", with: "")
+        
+        let category = mapCategory(title: cleanTitle)
+        
+        let instructions = "\(result.snippet)\n\nTo view the step-by-step directions and full ingredients list, please tap 'View Original Recipe' to visit the original page."
+        let ingredients = [Ingredient(name: "Check the original website for details", quantity: "", unit: nil)]
+        
+        return Recipe(
+            title: cleanTitle,
+            author: displaySource,
+            category: category,
+            cuisine: nil,
+            ingredients: ingredients,
+            instructions: instructions,
+            prepTimeMinutes: 15,
+            cookTimeMinutes: 25,
+            imageURL: nil,
+            sourceURL: URL(string: result.link),
+            isLocal: false,
+            dateCreated: Date(),
+            sourceAPI: metadata.displayName,
+            sourceNames: [metadata.displayName, displaySource],
+            confidence: 60,
+            sourceTrust: metadata.trustTier,
+            difficulty: .medium,
+            tags: ["google search", category.rawValue.lowercased()],
+            matchReasons: [.discover],
+            matchedTerms: []
+        )
+    }
+
+    private func cleanTitle(_ rawTitle: String) -> String {
+        var title = rawTitle
+        let suffixes = [" - Allrecipes", " | Food Network", " | Serious Eats", " Recipe", " Recipes", " - Food.com", " | Bon Appétit"]
+        for suffix in suffixes {
+            if let range = title.range(of: suffix, options: .caseInsensitive) {
+                title.removeSubrange(range)
+            }
+        }
+        return title.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func mapCategory(title: String) -> RecipeCategory {
+        let lower = title.lowercased()
+        if lower.contains("breakfast") || lower.contains("pancake") || lower.contains("waffle") || lower.contains("egg") { return .breakfast }
+        if lower.contains("dessert") || lower.contains("cake") || lower.contains("cookie") || lower.contains("pie") { return .dessert }
+        if lower.contains("soup") || lower.contains("stew") { return .soup }
+        if lower.contains("salad") { return .salad }
+        if lower.contains("pasta") || lower.contains("spaghetti") || lower.contains("lasagna") { return .pasta }
+        if lower.contains("drink") || lower.contains("cocktail") || lower.contains("juice") { return .drinks }
+        if lower.contains("snack") || lower.contains("appetizer") || lower.contains("dip") { return .snacks }
+        if lower.contains("lunch") { return .lunch }
+        return .dinner
+    }
+}
+
+// MARK: - Edamam API Source
+
+struct EdamamResponse: Codable {
+    struct Hit: Codable {
+        let recipe: EdamamRecipe
+    }
+    let hits: [Hit]
+}
+
+struct EdamamRecipe: Codable {
+    let label: String
+    let image: String?
+    let source: String?
+    let url: String?
+    let yield: Double?
+    let dietLabels: [String]?
+    let healthLabels: [String]?
+    let ingredientLines: [String]?
+    let ingredients: [EdamamIngredient]?
+    let calories: Double?
+    let totalTime: Double?
+    let cuisineType: [String]?
+    let mealType: [String]?
+    let dishType: [String]?
+    let totalNutrients: EdamamNutrients?
+}
+
+struct EdamamIngredient: Codable {
+    let text: String
+    let quantity: Double?
+    let measure: String?
+    let food: String?
+}
+
+struct EdamamNutrients: Codable {
+    struct NutrientInfo: Codable {
+        let label: String
+        let quantity: Double
+        let unit: String
+    }
+    let PROCNT: NutrientInfo? // Protein
+    let FAT: NutrientInfo?    // Fat
+    let CHOCDF: NutrientInfo? // Carbs
+}
+
+struct EdamamSource: RecipeSource {
+    let metadata = RecipeSourceMetadata(
+        id: "edamam",
+        displayName: "Edamam",
+        trustTier: .canonical,
+        supportsTitleSearch: true,
+        supportsIngredientSearch: true,
+        supportsCuisineSearch: true,
+        supportsCategorySearch: true,
+        defaultEnabled: true,
+        timeoutNanoseconds: 4_000_000_000
+    )
+
+    func search(request: SourceSearchRequest) async throws -> [Recipe] {
+        guard APIKeys.isEdamamConfigured else { return [] }
+        
+        let appId = APIKeys.edamamAppId
+        let appKey = APIKeys.edamamAppKey
+        
+        var urlString = "https://api.edamam.com/api/recipes/v2?type=public&app_id=\(appId)&app_key=\(appKey)"
+        
+        switch request.mode {
+        case .discover:
+            urlString += "&q=popular"
+        case .title(let title):
+            urlString += "&q=\(title)"
+        case .ingredient(let ingredient):
+            urlString += "&q=\(ingredient)"
+        case .cuisine(let cuisine):
+            urlString += "&cuisineType=\(cuisine)"
+        case .category(let category):
+            urlString += "&mealType=\(category)"
+        }
+        
+        guard let encoded = urlString.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: encoded) else {
+            return []
+        }
+        
+        var urlRequest = URLRequest(url: url)
+        let (data, _) = try await URLSession.shared.data(for: urlRequest)
+        let response = try JSONDecoder().decode(EdamamResponse.self, from: data)
+        return response.hits.compactMap { parseRecipe($0.recipe) }
+    }
+
+    private func parseRecipe(_ item: EdamamRecipe) -> Recipe? {
+        let title = item.label.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty else { return nil }
+
+        var ingredients: [Ingredient] = []
+        if let ingList = item.ingredients, !ingList.isEmpty {
+            ingredients = ingList.map { ing in
+                let qty: String
+                if let q = ing.quantity, q > 0 {
+                    if q.truncatingRemainder(dividingBy: 1) == 0 {
+                        qty = String(format: "%.0f", q)
+                    } else {
+                        qty = String(format: "%.2f", q)
+                    }
+                } else {
+                    qty = ""
+                }
+                return Ingredient(
+                    name: (ing.food ?? ing.text).capitalized,
+                    quantity: qty,
+                    unit: ing.measure == "<unit>" ? nil : ing.measure
+                )
+            }
+        } else if let lines = item.ingredientLines {
+            ingredients = lines.map { Ingredient(name: $0, quantity: "", unit: nil) }
+        }
+
+        let sourceName = item.source ?? "the original creator"
+        let instructions = "This recipe does not provide step-by-step instructions. Please click 'View Original Recipe' to view the full method on \(sourceName)."
+
+        let total = Int(item.totalTime ?? 0)
+        let finalTotal = total > 0 ? total : max(20, min(80, 15 + (ingredients.count * 5)))
+        let prep = finalTotal / 3
+        let cook = finalTotal - prep
+
+        let servings = Int(item.yield ?? 1)
+        let totalCalories = item.calories ?? 0
+        let caloriesPerServing = servings > 0 ? Int(totalCalories / Double(servings)) : Int(totalCalories)
+        
+        let protein = item.totalNutrients?.PROCNT?.quantity
+        let fat = item.totalNutrients?.FAT?.quantity
+        let carbs = item.totalNutrients?.CHOCDF?.quantity
+        
+        let proteinPerServing = protein.map { servings > 0 ? Int($0 / Double(servings)) : Int($0) }
+        let fatPerServing = fat.map { servings > 0 ? Int($0 / Double(servings)) : Int($0) }
+        let carbsPerServing = carbs.map { servings > 0 ? Int($0 / Double(servings)) : Int($0) }
+
+        let category = mapCategory(mealType: item.mealType ?? [], dishType: item.dishType ?? [])
+
+        var tags: [String] = ["edamam"]
+        if let diet = item.dietLabels { tags.append(contentsOf: diet) }
+        if let health = item.healthLabels { tags.append(contentsOf: health.prefix(5)) }
+        if let cuisines = item.cuisineType { tags.append(contentsOf: cuisines) }
+
+        let difficulty: Difficulty
+        if ingredients.count <= 5 {
+            difficulty = .easy
+        } else if ingredients.count <= 10 {
+            difficulty = .medium
+        } else {
+            difficulty = .hard
+        }
+
+        return Recipe(
+            title: title,
+            author: item.source ?? "Edamam",
+            category: category,
+            cuisine: item.cuisineType?.first?.capitalized,
+            ingredients: ingredients,
+            instructions: instructions,
+            prepTimeMinutes: prep,
+            cookTimeMinutes: cook,
+            calories: caloriesPerServing,
+            protein: proteinPerServing,
+            fat: fatPerServing,
+            carbs: carbsPerServing,
+            servings: servings,
+            imageURL: item.image.flatMap(URL.init(string:)),
+            sourceURL: item.url.flatMap(URL.init(string:)),
+            isLocal: false,
+            dateCreated: Date(),
+            sourceAPI: metadata.displayName,
+            sourceNames: [metadata.displayName],
+            confidence: 75,
+            sourceTrust: metadata.trustTier,
+            difficulty: difficulty,
+            tags: tags.map { $0.lowercased() }
+        )
+    }
+
+    private func mapCategory(mealType: [String], dishType: [String]) -> RecipeCategory {
+        let allTypes = (mealType + dishType).map { $0.lowercased() }
+        
+        if allTypes.contains(where: { $0.contains("dessert") || $0.contains("sweet") }) { return .dessert }
+        if allTypes.contains(where: { $0.contains("breakfast") }) { return .breakfast }
+        if allTypes.contains(where: { $0.contains("vegan") || $0.contains("vegetarian") }) { return .vegan }
+        if allTypes.contains(where: { $0.contains("soup") }) { return .soup }
+        if allTypes.contains(where: { $0.contains("salad") }) { return .salad }
+        if allTypes.contains(where: { $0.contains("pasta") }) { return .pasta }
+        if allTypes.contains(where: { $0.contains("drink") || $0.contains("beverage") }) { return .drinks }
+        if allTypes.contains(where: { $0.contains("snack") || $0.contains("appetizer") }) { return .snacks }
+        if allTypes.contains(where: { $0.contains("lunch") }) { return .lunch }
+        
+        return .dinner
+    }
+}

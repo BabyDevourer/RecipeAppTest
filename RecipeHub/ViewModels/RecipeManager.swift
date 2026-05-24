@@ -57,6 +57,10 @@ final class RecipeManager {
     init() {
         self.searchCoordinator = SearchCoordinator(
             sources: [
+                SpoonacularSource(),
+                EdamamSource(),
+                TavilySource(),
+                SerperSource(),
                 TheMealDBSource(),
                 TheCocktailDBSource(),
                 DummyJSONSource(),
